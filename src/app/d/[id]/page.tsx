@@ -3,22 +3,6 @@
 import { use, useEffect, useState } from "react";
 import { DiffViewer } from "./diff-viewer";
 
-function decodePayload(encoded: string): Record<string, string> | null {
-  try {
-    const binary = atob(encoded.replace(/-/g, "+").replace(/_/g, "/"));
-    const bytes = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i++) {
-      bytes[i] = binary.charCodeAt(i);
-    }
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const pako = require("pako");
-    const inflated = pako.inflate(bytes, { to: "string" });
-    return JSON.parse(inflated);
-  } catch {
-    return null;
-  }
-}
-
 interface DiffData {
   patch: string;
   path: string;
@@ -31,17 +15,11 @@ export default function DiffPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = use(params);
- const [data, setData] = useState<DiffData | null>(null);
- const [error, setError] = useState(false);
- const [copied, setCopied] = useState(false);
+  const [data, setData] = useState<DiffData | null>(null);
+  const [error, setError] = useState(false);
+  const [copied, setCopied] = useState(false);
 
- useEffect(() => {
-    const decoded = decodePayload(decodeURIComponent(id));
-    if (decoded && decoded.patch) {
-      setData({ patch: decoded.patch, path: decoded.path || "", title: decoded.title || "" });
-      return;
-    }
-
+  useEffect(() => {
     fetch(`/api/diffs/${id}`)
       .then((r) => {
         if (!r.ok) throw new Error("Not found");

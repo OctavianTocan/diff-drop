@@ -1,11 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { deflateSync } from "zlib";
-
-function encodePayload(data: Record<string, string | number>): string {
-  const json = JSON.stringify(data);
-  const compressed = deflateSync(Buffer.from(json, "utf-8"));
-  return compressed.toString("base64url");
-}
+import { query, ensureTable } from "@/lib/db";
+import { nanoid } from "nanoid";
 
 function makePatch(before: string, after: string, path: string): string {
   const beforeLines = before.split("\n");
@@ -42,19 +37,16 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const data = {
-    patch: finalPatch,
-    path: path || "",
-    title: title || "",
-    createdAt: String(Date.now()),
-  };
+  const id = nanoid(10);
 
-  const encoded = encodePayload(data);
+  await ensureTable();
+  await query`INSERT INTO diffs (id, patch, path, title) VALUES (${id}, ${finalPatch}, ${path || ""}, ${title || ""})`;
+
   const host = req.headers.get("host") || "localhost:3000";
-  const proto = req.headers.get("x-forwarded-proto") || "http";
-  const url = `${proto}://${host}/d/${encoded}`;
+  const proto = req.headers.get("x-forwarded-proto") || "https";
+  const url = `${proto}://${host}/d/${id}`;
 
-  return NextResponse.json({ id: encoded, url });
+  return NextResponse.json({ id, url });
 }
 
 export async function GET() {

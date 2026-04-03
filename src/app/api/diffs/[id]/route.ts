@@ -1,27 +1,23 @@
 import { NextRequest, NextResponse } from "next/server";
-import { inflateSync } from "zlib";
-
-function decodePayload(
-  encoded: string
-): Record<string, string | number> | null {
-  try {
-    const compressed = Buffer.from(encoded, "base64url");
-    const json = inflateSync(compressed).toString("utf-8");
-    return JSON.parse(json);
-  } catch {
-    return null;
-  }
-}
+import { query, ensureTable } from "@/lib/db";
 
 export async function GET(
-  req: NextRequest,
+  _req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
 
-  const data = decodePayload(decodeURIComponent(id));
-  if (!data) {
+  await ensureTable();
+  const rows = (await query`SELECT id, patch, path, title FROM diffs WHERE id = ${id}`) as Record<string, string>[];
+
+  if (rows.length === 0) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
-  return NextResponse.json(data);
+
+  const row = rows[0];
+  return NextResponse.json({
+    patch: row.patch,
+    path: row.path,
+    title: row.title,
+  });
 }

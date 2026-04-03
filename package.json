@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.0.2",
     "diff2html": "^3.4.56",
     "highlight.js": "^11.11.1",
     "nanoid": "^5.1.7",
