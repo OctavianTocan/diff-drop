@@ -1,162 +1,240 @@
 @import "tailwindcss";
 
 :root {
-  --d2h-bg: #0a0a0c;
-  --d2h-color: #e4e4e7;
+  --bg: #09090b;
+  --surface: #09090b;
+  --border: #1c1c20;
+  --text: #a1a1aa;
+  --text-dim: #3f3f46;
+  --text-bright: #d4d4d8;
+  --accent: #e4e4e7;
+  --added-border: rgba(74, 222, 128, 0.4);
+  --added-bg: rgba(74, 222, 128, 0.04);
+  --removed-border: rgba(248, 113, 113, 0.4);
+  --removed-bg: rgba(248, 113, 113, 0.04);
+  --added-text: #86efac;
+  --removed-text: #fca5a5;
 }
 
 body {
-  background: var(--d2h-bg);
-  color: var(--d2h-color);
+  background: var(--bg);
+  color: var(--text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ── Nuclear dark theme: override EVERY diff2html class ── */
+/* ══════════════════════════════════════
+   diff2html nuclear dark override
+   ══════════════════════════════════════ */
 
+/* Kill the file list */
+.diff-wrap .d2h-file-list-wrapper { display: none !important; }
+
+/* Reset everything to page bg */
+.diff-wrap,
 .diff-wrap .d2h-wrapper,
-.diff-wrap .d2h-file-header,
-.diff-wrap .d2h-file-collapse,
 .diff-wrap .d2h-file-wrapper,
-.diff-wrap .d2h-file-list-wrapper,
 .diff-wrap .d2h-file-side-diff,
+.diff-wrap table,
+.diff-wrap tbody,
+.diff-wrap tr,
+.diff-wrap td,
+.diff-wrap th,
 .diff-wrap .d2h-code-linenumber,
-.diff-wrap .d2h-code-line,
-.diff-wrap .d2h-code-side-line,
-.diff-wrap .d2h-del,
-.diff-wrap .d2h-ins,
-.diff-wrap .d2h-info {
-  background: #141417 !important;
-  color: #d4d4d8 !important;
+.diff-wrap .d2h-code-side-linenumber,
+.diff-wrap .d2h-tag {
+  background: var(--bg) !important;
+  border-color: var(--border) !important;
 }
 
-/* Force ALL table cells dark */
-.diff-wrap td {
-  background: #141417 !important;
-  border-color: #27272a !important;
-}
-
-/* Force all text white to no visible */
-.diff-wrap .d2h-file-stats,
-.diff-wrap .d2h-file-stats-inserted,
-.diff-wrap .d2h-file-stats-deleted {
-  color: #71717a !important;
-}
-
-/* File header */
+/* File header — thin, clean */
 .diff-wrap .d2h-file-header {
-  background: #111113 !important;
+  background: var(--bg) !important;
   border: none !important;
-  border-bottom: 1px solid #27272a !important;
-  color: #a1a1aa !important;
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace !important;
+  border-bottom: 1px solid var(--border) !important;
+  color: var(--text-dim) !important;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace !important;
   font-size: 12px !important;
-  padding: 8px 16px !important;
+  padding: 6px 0 !important;
   height: auto !important;
+  line-height: 1.5 !important;
 }
 
-/* Hunk headers */
-.diff-wrap .d2h-hunk-header {
-  background: #0f0f11 !important;
-  border: none !important;
-  color: #52525b !important;
+/* Hide the raw --- a/ +++ b/ in the header — we show our own filename */
+.diff-wrap .d2h-file-name {
+  color: var(--text) !important;
   font-size: 12px !important;
-  padding: 4px 16px !important;
+  font-weight: 500 !important;
 }
 
-/* Changed lines */
-.diff-wrap .d2h-del {
-  background: rgba(248, 113, 113, 0.08) !important;
-  color: #fca5a5 !important;
+.diff-wrap .d2h-file-stats { display: none !important; }
+
+/* Collapse/expand */
+.diff-wrap .d2h-file-collapse { display: none !important; }
+
+/* Hunk headers — minimal */
+.diff-wrap .d2h-hunk-header {
+  background: var(--bg) !important;
+  border: none !important;
+  border-top: 1px solid var(--border) !important;
+  color: var(--text-dim) !important;
+  font-size: 11px !important;
+  padding: 2px 0 2px 0 !important;
 }
 
-.diff-wrap .d2h-ins {
-  background: rgba(74, 222, 128, 0.08) !important;
-  color: #86efac !important;
+.diff-wrap .d2h-hunk-header .d2h-code-link { color: var(--text-dim) !important; }
+
+/* Line numbers — narrow, dim */
+.diff-wrap .d2h-code-linenumber,
+.diff-wrap .d2h-code-side-linenumber {
+  background: var(--bg) !important;
+  color: var(--text-dim) !important;
+  border-color: var(--border) !important;
+  width: 4em !important;
+  min-width: 4em !important;
+  font-size: 11px !important;
+  padding: 0 8px 0 0 !important;
+  text-align: right !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
 }
 
-.diff-wrap .d2h-change {
-  background: rgba(250, 204, 21, 0.06) !important;
-}
-
-/* Line numbers */
-.diff-wrap .d2h-del .d2h-code-linenumber,
-.diff-wrap .d2h-del .d2h-linenumber {
-  background: rgba(248, 113, 113, 0.04) !important;
-  color: rgba(248, 113, 113, 0.3) !important;
- }
-
-.diff-wrap .d2h-ins .d2h-code-linenumber,
-.diff-wrap .d2h-ins .d2h-linenumber {
-  background: rgba(74, 222, 128, 0.04) !important;
-  color: rgba(74, 222, 128, 0.3) !important;
- }
-
-/* Code text */
+/* Code lines — the core */
 .diff-wrap .d2h-code-line,
 .diff-wrap .d2h-code-side-line {
   font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace !important;
   font-size: 13px !important;
-  line-height: 1.6 !important;
-  color: #d4d4d8 !important;
+  line-height: 1.7 !important;
+  color: var(--text-bright) !important;
   white-space: pre-wrap !important;
   word-break: break-word !important;
+  padding-left: 8px !important;
 }
 
-/* Inline highlights */
+.diff-wrap .d2h-code-line-prefix {
+  color: var(--text-dim) !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+
+/* Added lines — left border indicator, not full bg */
+.diff-wrap .d2h-ins {
+  background: var(--added-bg) !important;
+  border-left: 2px solid var(--added-border) !important;
+  border-color: var(--border) var(--border) var(--border) var(--added-border) !important;
+}
+
+.diff-wrap .d2h-ins .d2h-code-line,
+.diff-wrap .d2h-ins .d2h-code-side-line {
+  color: var(--added-text) !important;
+}
+
+.diff-wrap .d2h-ins .d2h-code-linenumber,
+.diff-wrap .d2h-ins .d2h-code-side-linenumber {
+  color: rgba(74, 222, 128, 0.25) !important;
+  border-color: var(--border) var(--border) var(--border) rgba(74, 222, 128, 0.15) !important;
+}
+
+/* Removed lines — left border indicator */
+.diff-wrap .d2h-del {
+  background: var(--removed-bg) !important;
+  border-left: 2px solid var(--removed-border) !important;
+  border-color: var(--border) var(--border) var(--border) var(--removed-border) !important;
+}
+
+.diff-wrap .d2h-del .d2h-code-line,
+.diff-wrap .d2h-del .d2h-code-side-line {
+  color: var(--removed-text) !important;
+}
+
+.diff-wrap .d2h-del .d2h-code-linenumber,
+.diff-wrap .d2h-del .d2h-code-side-linenumber {
+  color: rgba(248, 113, 113, 0.25) !important;
+  border-color: var(--border) var(--border) var(--border) rgba(248, 113, 113, 0.15) !important;
+}
+
+/* Inline word highlights */
 .diff-wrap .d2h-code-line del,
 .diff-wrap .d2h-code-side-line del {
-  background: rgba(248, 113, 113, 0.15) !important;
-  color: #fca5a5 !important;
+  background: rgba(248, 113, 113, 0.12) !important;
+  color: var(--removed-text) !important;
+  border-radius: 2px;
+  padding: 0 1px;
 }
 
 .diff-wrap .d2h-code-line ins,
 .diff-wrap .d2h-code-side-line ins {
-  background: rgba(74, 222, 128, 0.15) !important;
-  color: #86efac !important;
+  background: rgba(74, 222, 128, 0.12) !important;
+  color: var(--added-text) !important;
+  border-radius: 2px;
+  padding: 0 1px;
 }
 
-/* Borders */
+/* Context / unchanged lines */
+.diff-wrap .d2h-cntx {
+  background: transparent !important;
+  border-left: 2px solid transparent !important;
+}
+
+.diff-wrap .d2h-cntx .d2h-code-line,
+.diff-wrap .d2h-cntx .d2h-code-side-line {
+  color: var(--text) !important;
+}
+
+/* Info lines */
+.diff-wrap .d2h-info {
+  background: var(--bg) !important;
+  color: var(--text-dim) !important;
+  border: none !important;
+  border-top: 1px solid var(--border) !important;
+  font-size: 11px !important;
+}
+
+/* Empty placeholders (side-by-side) */
+.diff-wrap .d2h-emptyplaceholder,
+.diff-wrap .d2h-code-side-emptyplaceholder {
+  background: var(--bg) !important;
+  border-color: var(--border) !important;
+}
+
+/* File wrapper cleanup */
 .diff-wrap .d2h-file-wrapper {
   border: none !important;
+  border-radius: 0 !important;
   margin: 0 !important;
-}
-
-.diff-wrap .d2h-file-list-wrapper {
-  display: none !important;
 }
 
 /* Scroll container */
 .diff-scroll {
   -webkit-overflow-scrolling: touch;
-  overflow-x: auto;
+  overflow-x: hidden;
 }
 
-/* Mobile: force unified, hide line numbers, */
+/* ══════════════════════════════════════
+   Mobile
+   ══════════════════════════════════════ */
 @media (max-width: 768px) {
-  .diff-wrap .d2h-code-line,
-  .diff-wrap .d2h-code-side-line {
-    font-size: 12px !important;
-    padding: 0 8px !important;
-  }
-
-  .diff-wrap .d2h-code-linenumber {
+  .diff-wrap .d2h-code-linenumber,
+  .diff-wrap .d2h-code-side-linenumber {
     display: none !important;
   }
 
+  .diff-wrap .d2h-code-line,
+  .diff-wrap .d2h-code-side-line {
+    font-size: 12px !important;
+    padding-left: 6px !important;
+  }
+
   .diff-wrap .d2h-file-header {
-    padding: 6px 12px !important;
+    padding: 4px 0 !important;
     font-size: 11px !important;
   }
 
-  .diff-wrap table {
-    table-layout: fixed;
-    width: 100%;
+  .diff-wrap .d2h-hunk-header {
+    font-size: 10px !important;
   }
 
-  .diff-wrap td {
-    display: block !important;
-    width: 100% !important;
-    overflow: hidden !important;
-  }
+  /* Force single-column layout on mobile */
+  .diff-wrap table { table-layout: fixed !important; }
+  .diff-wrap td { display: block !important; width: 100% !important; }
 }

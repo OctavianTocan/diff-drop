@@ -37,10 +37,11 @@ export default function DiffPage({
 
   if (error) {
     return (
-      <div className="min-h-screen bg-[#0a0a0c] flex items-center justify-center p-6">
-        <div className="text-center">
-          <p className="text-lg font-medium text-red-400/80">Diff not found</p>
-          <p className="text-zinc-600 mt-2 text-sm">
+      <div className="min-h-screen bg-zinc-950 flex flex-col items-center justify-center p-6">
+        <a href="/" className="text-zinc-600 font-mono mb-8 hover:text-zinc-400">diff-drop</a>
+        <div className="text-center space-y-2">
+          <p className="text-zinc-300">Diff not found</p>
+          <p className="text-zinc-500 text-sm">
             It may have expired or the ID is wrong.
           </p>
         </div>
@@ -50,35 +51,54 @@ export default function DiffPage({
 
   if (!data) {
     return (
-      <div className="min-h-screen bg-[#0a0a0c] text-zinc-600 flex items-center justify-center">
-        <p className="text-sm">Loading...</p>
+      <div className="min-h-screen bg-zinc-950 flex items-center justify-center">
+        <div className="w-4 h-4 rounded-full border-2 border-zinc-800 border-t-zinc-500 animate-spin" />
       </div>
     );
   }
 
+  // Extract a clean filename from the patch if path is missing
+  let displayPath = data.path;
+  if (!displayPath && data.patch) {
+    const lines = data.patch.split("\n");
+    for (const line of lines) {
+      if (line.startsWith("+++ b/")) {
+        displayPath = line.substring(6).trim();
+        break;
+      }
+    }
+  }
+
   return (
-    <div className="min-h-screen bg-[#0a0a0c] text-zinc-200">
-      <header className="border-b border-zinc-800/60 px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-3">
-        <div className="min-w-0 flex-1">
-          {data.title && (
-            <h1 className="text-sm sm:text-base font-semibold text-zinc-200 truncate">
-              {data.title}
-            </h1>
-          )}
-          {data.path && (
-            <p className="text-xs text-zinc-600 font-mono truncate mt-0.5">
-              {data.path}
-            </p>
-          )}
+    <div className="min-h-screen bg-zinc-950 text-zinc-300 flex flex-col">
+      <header className="shrink-0 px-4 sm:px-6 py-4 flex items-start sm:items-center justify-between gap-4 border-b border-zinc-900">
+        <div className="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
+          <a href="/" className="font-mono text-zinc-500 hover:text-zinc-300 text-sm shrink-0">
+            diff-drop
+          </a>
+          <div className="min-w-0 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
+            {displayPath && (
+              <h1 className="text-sm font-mono text-zinc-200 truncate">
+                {displayPath}
+              </h1>
+            )}
+            {data.title && (
+              <p className="text-sm text-zinc-500 truncate">
+                {data.title}
+              </p>
+            )}
+          </div>
         </div>
+
         <button
           onClick={copyUrl}
-          className="shrink-0 text-xs bg-zinc-800/60 hover:bg-zinc-700/60 active:bg-zinc-600/60 text-zinc-400 px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+          className="shrink-0 text-xs font-medium bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-zinc-200 px-3 py-1.5 rounded-md transition-colors cursor-pointer border border-zinc-800"
         >
-          {copied ? "Copied" : "Share"}
+          {copied ? "Copied" : "Copy Link"}
         </button>
       </header>
-      <main className="p-3 sm:p-4">
+
+      <main className="flex-1 p-0 sm:p-6 sm:pt-4 max-w-[1200px] mx-auto w-full">
         <DiffViewer patch={data.patch} />
       </main>
     </div>

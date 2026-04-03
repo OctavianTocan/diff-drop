@@ -10,21 +10,20 @@ interface DiffViewerProps {
 
 export function DiffViewer({ patch }: DiffViewerProps) {
   const [splitView, setSplitView] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Detect screen size: only allow split on desktop
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth < 768) {
-        setSplitView(false);
-      }
+      const mobile = window.innerWidth < 768;
+      setIsMobile(mobile);
+      if (mobile) setSplitView(false);
     };
     handleResize();
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Render the diff
   useEffect(() => {
     if (!containerRef.current || !patch) return;
 
@@ -41,37 +40,44 @@ export function DiffViewer({ patch }: DiffViewerProps) {
         synchronisedScroll: true,
       });
       ui.draw();
+
+      // Nuke the generated filename header since we render our own in the page layout
+      const headerName = containerRef.current.querySelector(".d2h-file-name");
+      if (headerName) headerName.innerHTML = "";
     } catch (e) {
       console.error("diff2html render error:", e);
     }
   }, [patch, splitView]);
 
   return (
-    <div>
-      <div className="flex gap-1.5 mb-4">
-        <button
-          onClick={() => setSplitView(false)}
-          className={`text-xs px-3 py-1.5 rounded-lg cursor-pointer transition-all font-medium ${
-            !splitView
-              ? "bg-white text-zinc-900 shadow-sm"
-              : "bg-zinc-800/50 text-zinc-500 hover:text-zinc-300"
-          }`}
-        >
-          Unified
-        </button>
-        <button
-          onClick={() => setSplitView(true)}
-          className={`text-xs px-3 py-1.5 rounded-lg cursor-pointer transition-all font-medium ${
-            splitView
-              ? "bg-white text-zinc-900 shadow-sm"
-              : "bg-zinc-800/50 text-zinc-500 hover:text-zinc-300"
-          }`}
-        >
-          Split
-        </button>
-      </div>
-      <div className="diff-scroll">
-        <div className="diff-wrap rounded-xl overflow-hidden border border-zinc-800/40">
+    <div className="flex flex-col h-full relative">
+      {!isMobile && (
+        <div className="absolute -top-12 right-0 z-10 hidden sm:flex bg-zinc-900/50 p-0.5 rounded-md border border-zinc-800">
+          <button
+            onClick={() => setSplitView(false)}
+            className={`text-xs px-3 py-1 rounded cursor-pointer transition-all ${
+              !splitView
+                ? "bg-zinc-800 text-zinc-200 shadow-sm"
+                : "text-zinc-500 hover:text-zinc-300"
+            }`}
+          >
+            Unified
+          </button>
+          <button
+            onClick={() => setSplitView(true)}
+            className={`text-xs px-3 py-1 rounded cursor-pointer transition-all ${
+              splitView
+                ? "bg-zinc-800 text-zinc-200 shadow-sm"
+                : "text-zinc-500 hover:text-zinc-300"
+            }`}
+          >
+            Split
+          </button>
+        </div>
+      )}
+
+      <div className="diff-scroll w-full flex-1">
+        <div className="diff-wrap text-sm sm:rounded-lg sm:border sm:border-zinc-800/60 overflow-hidden bg-zinc-950">
           <div ref={containerRef} />
         </div>
       </div>
