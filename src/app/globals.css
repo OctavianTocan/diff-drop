@@ -90,14 +90,10 @@ body {
   background: var(--bg) !important;
   color: var(--text-dim) !important;
   border-color: var(--border) !important;
-  width: 6em !important;
-  min-width: 6em !important;
   font-size: 12px !important;
-  padding: 0 8px 0 0 !important;
   text-align: right !important;
   -webkit-user-select: none !important;
   user-select: none !important;
-  white-space: nowrap !important;
 }
 
 /* Code lines — the core */
@@ -107,7 +103,6 @@ body {
   font-size: 13px !important;
   line-height: 1.6 !important;
   color: var(--text-bright) !important;
-  padding-left: 8px !important;
 }
 
 .diff-wrap .d2h-code-line-ctn {
@@ -231,7 +226,7 @@ body {
   .diff-wrap .d2h-code-line,
   .diff-wrap .d2h-code-side-line {
     font-size: 12px !important;
-    padding-left: 6px !important;
+    padding: 0 6px !important;
   }
 
   .diff-wrap .d2h-file-header {
