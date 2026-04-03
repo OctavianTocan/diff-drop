@@ -1,13 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { readStore, writeStore } from "@/lib/store";
+import { deflateSync } from "zlib";
 
-function generateId(): string {
-  const chars = "abcdefghijklmnopqrstuvwxyz0123456789";
-  let id = "";
-  for (let i = 0; i < 7; i++) {
-    id += chars[Math.floor(Math.random() * chars.length)];
-  }
-  return id;
+function encodePayload(data: Record<string, string | number>): string {
+  const json = JSON.stringify(data);
+  const compressed = deflateSync(Buffer.from(json, "utf-8"));
+  return compressed.toString("base64url");
 }
 
 function makePatch(before: string, after: string, path: string): string {
@@ -45,21 +42,19 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const id = generateId();
   const data = {
     patch: finalPatch,
     path: path || "",
     title: title || "",
-    createdAt: Date.now(),
+    createdAt: String(Date.now()),
   };
 
-  await writeStore(id, data);
-
+  const encoded = encodePayload(data);
   const host = req.headers.get("host") || "localhost:3000";
   const proto = req.headers.get("x-forwarded-proto") || "http";
-  const url = `${proto}://${host}/d/${id}`;
+  const url = `${proto}://${host}/d/${encoded}`;
 
-  return NextResponse.json({ id, url });
+  return NextResponse.json({ id: encoded, url });
 }
 
 export async function GET() {

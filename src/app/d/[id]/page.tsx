@@ -3,6 +3,25 @@
 import { use, useEffect, useState } from "react";
 import { DiffViewer } from "./diff-viewer";
 
+function decodePayload(
+  encoded: string
+): Record<string, string | number> | null {
+  try {
+    // Use TextDecoder for browser
+    const binary = atob(encoded.replace(/-/g, "+").replace(/_/g, "/"));
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    // Decompress with pako
+    const pako = require("pako");
+    const inflated = pako.inflate(bytes, { to: "string" });
+    return JSON.parse(inflated);
+  } catch {
+    return null;
+  }
+}
+
 export default function DiffPage({
   params,
 }: {
@@ -17,13 +36,21 @@ export default function DiffPage({
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    // Try decoding directly from URL (no API call needed)
+    const decoded = decodePayload(decodeURIComponent(id));
+    if (decoded && decoded.patch) {
+      setData(decoded as any);
+      return;
+    }
+
+    // Fallback to API (for legacy stored diffs)
     fetch(`/api/diffs/${id}`)
       .then((r) => {
         if (!r.ok) throw new Error("Not found");
         return r.json();
       })
       .then((d) => setData(d))
-      .catch((e) => setError(e.message));
+      .catch(() => setError("Not found"));
   }, [id]);
 
   if (error) {
