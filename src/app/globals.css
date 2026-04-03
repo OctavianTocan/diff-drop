@@ -90,13 +90,14 @@ body {
   background: var(--bg) !important;
   color: var(--text-dim) !important;
   border-color: var(--border) !important;
-  width: 4em !important;
-  min-width: 4em !important;
-  font-size: 11px !important;
+  width: 6em !important;
+  min-width: 6em !important;
+  font-size: 12px !important;
   padding: 0 8px 0 0 !important;
   text-align: right !important;
   -webkit-user-select: none !important;
   user-select: none !important;
+  white-space: nowrap !important;
 }
 
 /* Code lines — the core */
@@ -104,17 +105,25 @@ body {
 .diff-wrap .d2h-code-side-line {
   font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace !important;
   font-size: 13px !important;
-  line-height: 1.7 !important;
+  line-height: 1.6 !important;
   color: var(--text-bright) !important;
+  padding-left: 8px !important;
+}
+
+.diff-wrap .d2h-code-line-ctn {
   white-space: pre-wrap !important;
   word-break: break-word !important;
-  padding-left: 8px !important;
+  display: inline-block;
+  vertical-align: top;
 }
 
 .diff-wrap .d2h-code-line-prefix {
   color: var(--text-dim) !important;
   -webkit-user-select: none !important;
   user-select: none !important;
+  display: inline-block;
+  vertical-align: top;
+  width: 1.5em;
 }
 
 /* Added lines — left border indicator, not full bg */
