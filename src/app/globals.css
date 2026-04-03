@@ -10,11 +10,123 @@ body {
   color: var(--foreground);
 }
 
-/* Fix react-diff-viewer background overrides */
-.diff-container [class*="diff-container"] {
-  background: transparent !important;
+/* Dark theme overrides for diff2html */
+.diff-wrapper .d2h-wrapper {
+  background: #09090b;
 }
 
-.diff-container [class*="diff-"] {
-  background: transparent !important;
+.diff-wrapper .d2h-file-header {
+  background: #18181b;
+  border-color: #27272a;
+  color: #a1a1aa;
+}
+
+.diff-wrapper .d2h-file-name {
+  color: #e4e4e7;
+}
+
+.diff-wrapper .d2h-file-stats {
+  color: #71717a;
+}
+
+.diff-wrapper .d2h-diff-table {
+  border-color: #27272a;
+}
+
+.diff-wrapper .d2h-code-line {
+  background: #09090b;
+  color: #d4d4d8;
+  border-color: #27272a;
+}
+
+.diff-wrapper .d2h-code-line-prefix {
+  color: #71717a;
+}
+
+.diff-wrapper .d2h-code-line-ctn {
+  color: #d4d4d8;
+}
+
+.diff-wrapper .d2h-del {
+  background: #450a0a;
+  color: #fca5a5;
+}
+
+.diff-wrapper .d2h-ins {
+  background: #052e16;
+  color: #86efac;
+}
+
+.diff-wrapper .d2h-info {
+  background: #18181b;
+  color: #71717a;
+  border-color: #27272a;
+}
+
+.diff-wrapper .d2h-line-num {
+  color: #52525b;
+  border-color: #27272a;
+  background: #0f0f12;
+}
+
+.diff-wrapper .d2h-del .d2h-line-num {
+  background: #2d0606;
+  color: #b91c1c;
+}
+
+.diff-wrapper .d2h-ins .d2h-line-num {
+  background: #022c22;
+  color: #16a34a;
+}
+
+.diff-wrapper .d2h-changed {
+  background: #1e1b0e;
+  border-color: #854d0e;
+}
+
+.diff-wrapper .d2h-moved {
+  background: #1e1b4b;
+  border-color: #4338ca;
+}
+
+.diff-wrapper .d2h-tag {
+  background: #27272a;
+  color: #a1a1aa;
+}
+
+.diff-wrapper .d2h-stats {
+  color: #71717a;
+}
+
+.diff-wrapper .d2h-change {
+  color: #eab308;
+}
+
+/* Highlight.js dark defaults */
+.diff-wrapper .hljs {
+  background: transparent;
+  color: #d4d4d8;
+}
+
+.diff-wrapper .hljs-keyword { color: #c084fc; }
+.diff-wrapper .hljs-string { color: #86efac; }
+.diff-wrapper .hljs-number { color: #fdba74; }
+.diff-wrapper .hljs-function { color: #93c5fd; }
+.diff-wrapper .hljs-title { color: #93c5fd; }
+.diff-wrapper .hljs-params { color: #d4d4d8; }
+.diff-wrapper .hljs-comment { color: #6b7280; font-style: italic; }
+.diff-wrapper .hljs-type { color: #67e8f9; }
+.diff-wrapper .hljs-built_in { color: #fca5a5; }
+.diff-wrapper .hljs-literal { color: #fdba74; }
+.diff-wrapper .hljs-variable { color: #f9a8d4; }
+.diff-wrapper .hljs-attr { color: #86efac; }
+.diff-wrapper .hljs-selector-tag { color: #c084fc; }
+
+/* Fix side-by-side layout */
+.diff-wrapper .d2h-files-diff {
+  width: 100%;
+}
+
+.diff-wrapper .d2h-code-linenumber {
+  color: #52525b;
 }
