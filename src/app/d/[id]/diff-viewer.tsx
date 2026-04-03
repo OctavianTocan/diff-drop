@@ -1,70 +1,76 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { Diff2HtmlUI } from "diff2html/lib/ui/js/diff2html-ui-slim.js";
+import { Diff2HtmlUI } from "diff2html/lib-esm/ui/js/diff2html-ui-slim.js";
 import "diff2html/bundles/css/diff2html.min.css";
 
 export function DiffViewer({ patch }: { patch: string }) {
-  const [splitView, setSplitView] = useState(true);
+  const [splitView, setSplitView] = useState(false); // Default unified on mobile
+  const [isDesktop, setIsDesktop] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  // Detect screen size on mount and resize
+  useEffect(() => {
+    const check = () => setIsDesktop(window.innerWidth >= 768);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
 
   useEffect(() => {
     if (!containerRef.current || !patch) return;
 
-    const draw = () => {
-      if (!containerRef.current) return;
-      containerRef.current.innerHTML = "";
-
-      try {
-        const ui = new Diff2HtmlUI(
-          containerRef.current,
-          patch,
-          {
-            matching: "words",
-            diffStyle: "word",
-            outputFormat: splitView ? "side-by-side" : "line-by-line",
-            drawFileList: false,
-            fileContentToggle: false,
-            synchronisedScroll: true,
-          }
-        );
-        ui.draw();
-        try { ui.highlightCode(); } catch {}
-      } catch (e) {
-        console.error("diff2html error:", e);
-        containerRef.current.innerHTML = `<pre class="p-4 text-red-400 text-sm">Failed to render diff</pre>`;
-      }
+    const configuration = {
+      drawFileList: false,
+      fileListToggle: false,
+      fileContentToggle: false,
+      matching: "words" as const,
+      outputFormat: splitView
+        ? ("side-by-side" as const)
+        : ("line-by-line" as const),
+      synchronisedScroll: true,
+      highlight: true,
+      renderNothingWhenEmpty: false,
     };
 
-    draw();
+    const diff2htmlUi = new Diff2HtmlUI(
+      containerRef.current,
+      patch,
+      configuration
+    );
+    diff2htmlUi.draw();
   }, [patch, splitView]);
 
   return (
-    <div className="space-y-4">
-      <div className="flex gap-2">
-        <button
-          onClick={() => setSplitView(true)}
-          className={`text-xs px-3 py-1.5 rounded-md cursor-pointer transition-colors ${
-            splitView
-              ? "bg-zinc-100 text-zinc-900"
-              : "bg-zinc-800 text-zinc-400 hover:bg-zinc-700"
-          }`}
-        >
-          Split
-        </button>
-        <button
-          onClick={() => setSplitView(false)}
-          className={`text-xs px-3 py-1.5 rounded-md cursor-pointer transition-colors ${
-            !splitView
-              ? "bg-zinc-100 text-zinc-900"
-              : "bg-zinc-800 text-zinc-400 hover:bg-zinc-700"
-          }`}
-        >
-          Unified
-        </button>
-      </div>
-      <div className="diff-wrapper rounded-lg overflow-hidden border border-zinc-800">
-        <div ref={containerRef} />
+    <div>
+      {isDesktop && (
+        <div className="flex gap-1.5 mb-4">
+          <button
+            onClick={() => setSplitView(false)}
+            className={`text-xs px-3 py-1.5 rounded-lg cursor-pointer transition-all font-medium ${
+              !splitView
+                ? "bg-white text-zinc-900 shadow-sm"
+                : "bg-zinc-800/50 text-zinc-500 hover:text-zinc-300 hover:bg-zinc-800"
+            }`}
+          >
+            Unified
+          </button>
+          <button
+            onClick={() => setSplitView(true)}
+            className={`text-xs px-3 py-1.5 rounded-lg cursor-pointer transition-all font-medium ${
+              splitView
+                ? "bg-white text-zinc-900 shadow-sm"
+                : "bg-zinc-800/50 text-zinc-500 hover:text-zinc-300 hover:bg-zinc-800"
+            }`}
+          >
+            Split
+          </button>
+        </div>
+      )}
+      <div className="diff-scroll">
+        <div className="diff-wrap rounded-xl overflow-hidden border border-zinc-800/40">
+          <div ref={containerRef} />
+        </div>
       </div>
     </div>
   );
