@@ -1,26 +1,52 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a0a0c;
-  --foreground: #e4e4e7;
+  --d2h-bg: #0a0a0c;
+  --d2h-color: #e4e4e7;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--d2h-bg);
+  color: var(--d2h-color);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ── diff2html dark theme override ── */
+/* ── Nuclear dark theme: override EVERY diff2html class ── */
 
-.diff-wrap .d2h-wrapper {
-  background: transparent !important;
+.diff-wrap .d2h-wrapper,
+.diff-wrap .d2h-file-header,
+.diff-wrap .d2h-file-collapse,
+.diff-wrap .d2h-file-wrapper,
+.diff-wrap .d2h-file-list-wrapper,
+.diff-wrap .d2h-file-side-diff,
+.diff-wrap .d2h-code-linenumber,
+.diff-wrap .d2h-code-line,
+.diff-wrap .d2h-code-side-line,
+.diff-wrap .d2h-del,
+.diff-wrap .d2h-ins,
+.diff-wrap .d2h-info {
+  background: #141417 !important;
+  color: #d4d4d8 !important;
+}
+
+/* Force ALL table cells dark */
+.diff-wrap td {
+  background: #141417 !important;
+  border-color: #27272a !important;
+}
+
+/* Force all text white to no visible */
+.diff-wrap .d2h-file-stats,
+.diff-wrap .d2h-file-stats-inserted,
+.diff-wrap .d2h-file-stats-deleted {
+  color: #71717a !important;
 }
 
 /* File header */
 .diff-wrap .d2h-file-header {
-  background: #141417 !important;
+  background: #111113 !important;
+  border: none !important;
   border-bottom: 1px solid #27272a !important;
   color: #a1a1aa !important;
   font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace !important;
@@ -29,126 +55,93 @@ body {
   height: auto !important;
 }
 
-.diff-wrap .d2h-file-name {
-  color: #a1a1aa !important;
-  font-size: 12px !important;
-}
-
-.diff-wrap .d2h-file-stats {
-  color: #71717a !important;
-  font-size: 11px !important;
-}
-
 /* Hunk headers */
 .diff-wrap .d2h-hunk-header {
-  background: #111113 !important;
+  background: #0f0f11 !important;
   border: none !important;
   color: #52525b !important;
   font-size: 12px !important;
   padding: 4px 16px !important;
 }
 
-.diff-wrap .d2h-hunk-header .d2h-code-link {
-  color: #52525b !important;
-}
-
-/* Line numbers */
-.diff-wrap .d2h-ln {
-  color: #3f3f46 !important;
-  font-size: 12px !important;
-  padding: 0 8px !important;
-  min-width: 36px !important;
-  border-right: 1px solid #1c1c1f !important;
-}
-
-/* Changed lines — soft, modern colors */
+/* Changed lines */
 .diff-wrap .d2h-del {
   background: rgba(248, 113, 113, 0.08) !important;
-  border-color: rgba(248, 113, 113, 0.15) !important;
+  color: #fca5a5 !important;
 }
 
 .diff-wrap .d2h-ins {
   background: rgba(74, 222, 128, 0.08) !important;
-  border-color: rgba(74, 222, 128, 0.15) !important;
+  color: #86efac !important;
 }
 
 .diff-wrap .d2h-change {
   background: rgba(250, 204, 21, 0.06) !important;
-  border-color: rgba(250, 204, 21, 0.12) !important;
 }
 
-/* Line number backgrounds */
-.diff-wrap .d2h-del .d2h-ln {
-  background: rgba(248, 113, 113, 0.06) !important;
-  color: rgba(248, 113, 113, 0.4) !important;
-}
+/* Line numbers */
+.diff-wrap .d2h-del .d2h-code-linenumber,
+.diff-wrap .d2h-del .d2h-linenumber {
+  background: rgba(248, 113, 113, 0.04) !important;
+  color: rgba(248, 113, 113, 0.3) !important;
+ }
 
-.diff-wrap .d2h-ins .d2h-ln {
-  background: rgba(74, 222, 128, 0.06) !important;
-  color: rgba(74, 222, 128, 0.4) !important;
-}
+.diff-wrap .d2h-ins .d2h-code-linenumber,
+.diff-wrap .d2h-ins .d2h-linenumber {
+  background: rgba(74, 222, 128, 0.04) !important;
+  color: rgba(74, 222, 128, 0.3) !important;
+ }
 
 /* Code text */
-.diff-wrap .d2h-code-line {
+.diff-wrap .d2h-code-line,
+.diff-wrap .d2h-code-side-line {
   font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace !important;
   font-size: 13px !important;
   line-height: 1.6 !important;
   color: #d4d4d8 !important;
-  padding: 0 12px !important;
   white-space: pre-wrap !important;
   word-break: break-word !important;
 }
 
-/* Inline highlights (word-level diff) */
-.diff-wrap .d2h-del .d2h-code-line del,
-.diff-wrap .d2h-del .d2h-code-line-ctn del {
-  background: rgba(248, 113, 113, 0.2) !important;
+/* Inline highlights */
+.diff-wrap .d2h-code-line del,
+.diff-wrap .d2h-code-side-line del {
+  background: rgba(248, 113, 113, 0.15) !important;
   color: #fca5a5 !important;
-  border-radius: 2px;
-  padding: 1px 0;
 }
 
-.diff-wrap .d2h-ins .d2h-code-line ins,
-.diff-wrap .d2h-ins .d2h-code-line-ctn ins {
-  background: rgba(74, 222, 128, 0.2) !important;
+.diff-wrap .d2h-code-line ins,
+.diff-wrap .d2h-code-side-line ins {
+  background: rgba(74, 222, 128, 0.15) !important;
   color: #86efac !important;
-  border-radius: 2px;
-  padding: 1px 0;
 }
 
-/* Side-by-side specific */
-.diff-wrap .d2h-files-diff {
+/* Borders */
+.diff-wrap .d2h-file-wrapper {
+  border: none !important;
   margin: 0 !important;
 }
 
-.diff-wrap .d2h-file-side-diff {
-  margin-right: 0 !important;
+.diff-wrap .d2h-file-list-wrapper {
+  display: none !important;
 }
 
-.diff-wrap .d2h-side-by-side table {
-  border-collapse: collapse;
+/* Scroll container */
+.diff-scroll {
+  -webkit-overflow-scrolling: touch;
+  overflow-x: auto;
 }
 
-/* Expand arrows */
-.diff-wrap .d2h-code-line-ctn .d2h-expand-btn {
-  background: #27272a !important;
-  color: #71717a !important;
-  border: 1px solid #3f3f46 !important;
-}
-
-/* ── Mobile optimizations ── */
-
+/* Mobile: force unified, hide line numbers, */
 @media (max-width: 768px) {
-  .diff-wrap .d2h-code-line {
+  .diff-wrap .d2h-code-line,
+  .diff-wrap .d2h-code-side-line {
     font-size: 12px !important;
     padding: 0 8px !important;
-    line-height: 1.5 !important;
   }
 
-  .diff-wrap .d2h-ln {
-    font-size: 10px !important;
-    padding: 0 4px !important;
-    min-width: 28px !important;
+  .diff-wrap .d2h-code-linenumber {
+    display: none !important;
   }
 
   .diff-wrap .d2h-file-header {
@@ -156,35 +149,14 @@ body {
     font-size: 11px !important;
   }
 
-  .diff-wrap .d2h-hunk-header {
-    font-size: 11px !important;
-    padding: 3px 12px !important;
-  }
-
-  /* On mobile, force side-by-side to be readable */
-  .diff-wrap .d2h-side-by-side table {
+  .diff-wrap table {
     table-layout: fixed;
     width: 100%;
   }
 
-  .diff-wrap .d2h-side-by-side td {
-    overflow: hidden;
+  .diff-wrap td {
+    display: block !important;
+    width: 100% !important;
+    overflow: hidden !important;
   }
-}
-
-/* Remove default ugly borders */
-.diff-wrap .d2h-file-wrapper {
-  border: none !important;
-  border-radius: 0 !important;
-  margin-bottom: 0 !important;
-}
-
-.diff-wrap .d2h-file-list-wrapper {
-  display: none !important;
-}
-
-/* Scroll container for mobile */
-.diff-scroll {
-  -webkit-overflow-scrolling: touch;
-  overflow-x: auto;
 }

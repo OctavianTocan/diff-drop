@@ -3,9 +3,7 @@
 import { use, useEffect, useState } from "react";
 import { DiffViewer } from "./diff-viewer";
 
-function decodePayload(
-  encoded: string
-): Record<string, string> | null {
+function decodePayload(encoded: string): Record<string, string> | null {
   try {
     const binary = atob(encoded.replace(/-/g, "+").replace(/_/g, "/"));
     const bytes = new Uint8Array(binary.length);
@@ -33,11 +31,11 @@ export default function DiffPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = use(params);
-  const [data, setData] = useState<DiffData | null>(null);
-  const [error, setError] = useState(false);
-  const [copied, setCopied] = useState(false);
+ const [data, setData] = useState<DiffData | null>(null);
+ const [error, setError] = useState(false);
+ const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
+ useEffect(() => {
     const decoded = decodePayload(decodeURIComponent(id));
     if (decoded && decoded.patch) {
       setData({ patch: decoded.patch, path: decoded.path || "", title: decoded.title || "" });
@@ -61,7 +59,7 @@ export default function DiffPage({
 
   if (error) {
     return (
-      <div className="min-h-screen bg-[#0a0a0c] text-zinc-400 flex items-center justify-center p-6">
+      <div className="min-h-screen bg-[#0a0a0c] flex items-center justify-center p-6">
         <div className="text-center">
           <p className="text-lg font-medium text-red-400/80">Diff not found</p>
           <p className="text-zinc-600 mt-2 text-sm">
